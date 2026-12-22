@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://hunhee0521-del.github.io/haru-care/sitemap.xml
