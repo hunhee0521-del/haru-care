@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루 | 김천 매트리스 케어 & 수면 환경 관리</title>
+<meta name="description" content="하루(HARU)는 김천을 중심으로 전문 매트리스 심층 청소와 맞춤 수면 환경 관리를 제공하는 홈케어 브랜드입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하루 | 매트리스 케어 & 수면 관리">
+<meta property="og:description" content="하루의 끝, 침대가 가장 깨끗해야 내일이 달라집니다. 매트리스 심층 케어·수면 환경 상담.">
+<style>
+  :root {
+    --linen: #FAF7F2;
+    --cream: #F3EDE3;
+    --paper: #FFFFFF;
+    --sage: #244038;
+    --sage-deep: #172B25;
+    --sage-soft: #E5ECE8;
+    --sand: #C9B294;
+    --ink: #1C2420;
+    --muted: #5F6B64;
+    --line: rgba(28, 36, 32, 0.11);
+    --radius: 20px;
+    --shadow: 0 18px 45px rgba(23, 43, 37, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  h1, h2, h3, .serif { font-family: "Hahmlet", Georgia, serif; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(250, 247, 242, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 12px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand-ko { font-family: "Hahmlet", serif; font-size: 22px; font-weight: 700; color: var(--sage-deep); }
+  .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .nav-links a:hover { color: var(--sage-deep); }
+  .nav-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 16px; border-radius: 999px;
+    background: var(--sage); color: #fff; font-size: 13px; font-weight: 600;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .nav-cta:active { transform: scale(0.97); }
+  @media (min-width: 760px) { .nav-links { display: flex; } }
+
+  /* Hero */
+  .hero { padding: 48px 0 40px; }
+  .hero-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 820px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; padding: 28px 0; } }
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 52px); line-height: 1.24; font-weight: 700;
+    margin: 0 0 18px; color: var(--sage-deep);
+  }
+  .hero p.lead {
+    font-size: 16px; color: var(--muted); margin: 0 0 28px; max-width: 520px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
+    font-weight: 600; font-size: 15px; cursor: pointer;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--sage); color: #fff; }
+  .btn-primary:hover { background: var(--sage-deep); }
+  .btn-ghost { background: var(--paper); border-color: var(--line); color: var(--sage-deep); }
+  .btn-ghost:hover { border-color: var(--sage); }
+
+  .hero-card {
+    background: linear-gradient(155deg, #244038 0%, #172B25 100%);
+    color: #F6F3EC; border-radius: 28px; padding: 30px; box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .hero-card::after {
+    content: ""; position: absolute; right: -45px; top: -45px; width: 170px; height: 170px;
+    border-radius: 50%; background: rgba(201, 178, 148, 0.14);
+  }
+  .hero-svg { width: 100%; height: 150px; display: block; margin-bottom: 18px; }
+  .hero-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .hero-points li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px; border-radius: 14px;
+    background: rgba(255,255,255,0.08); font-size: 14px;
+  }
+  .hero-points strong { color: #E8D5BC; font-weight: 600; }
+
+  /* Sections */
+  section { padding: 48px 0; }
+  .section-alt { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 8px; color: var(--sage-deep); }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Service cards */
+  .grid-2 { display: grid; gap: 18px; }
+  .grid-3 { display: grid; gap: 16px; }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: 0 6px 24px rgba(23, 43, 37, 0.04);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 20px; color: var(--sage-deep); }
+  .card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .check-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .check-list li { display: flex; gap: 9px; align-items: flex-start; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--sand);
+    margin-top: 8px; flex: 0 0 auto;
+  }
+
+  /* 5-step process */
+  .steps { display: grid; gap: 12px; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+  .step {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .step-num {
+    font-family: "Hahmlet", serif; font-size: 22px; font-weight: 700; color: var(--sand);
+  }
+  .step-title { font-weight: 700; font-size: 15px; color: var(--sage-deep); }
+  .step-desc { font-size: 13px; color: var(--muted); }
+
+  /* Interactive Estimator */
+  .est-grid { display: grid; gap: 22px; }
+  @media (min-width: 820px) { .est-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+  .seg-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+  @media (min-width: 520px) { .seg-group.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+  .seg-btn {
+    min-height: 46px; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--linen);
+    font-size: 14px; font-weight: 600; cursor: pointer; text-align: center;
+    transition: all .15s ease;
+  }
+  .seg-btn.active {
+    background: var(--sage); color: #fff; border-color: var(--sage);
+  }
+  .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--sage-deep); margin-bottom: 8px; }
+  .addon-list { display: grid; gap: 8px; }
+  .addon-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--linen); cursor: pointer; min-height: 48px;
+  }
+  .addon-item.active { background: var(--sage-soft); border-color: var(--sage); }
+  .addon-item span { font-size: 14px; font-weight: 500; }
+  .addon-item strong { font-size: 13px; color: var(--sage-deep); white-space: nowrap; }
+
+  .summary-box {
+    background: var(--sage-deep); color: #F7F4EE; border-radius: 22px; padding: 26px;
+  }
+  .summary-box h3 { margin: 0 0 14px; color: #fff; font-size: 19px; }
+  .sum-row {
+    display: flex; justify-content: space-between; padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 14px;
+  }
+  .sum-note { font-size: 12px; color: rgba(247,244,238,0.72); margin: 14px 0 18px; }
+  .sum-total { font-family: "Hahmlet", serif; font-size: 26px; font-weight: 700; color: #E8D5BC; }
+
+  /* Self-diagnosis quiz */
+  .quiz-items { display: grid; gap: 10px; }
+  .quiz-item {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    cursor: pointer; min-height: 50px; transition: all .15s ease;
+  }
+  .quiz-item.active { border-color: var(--sage); background: var(--sage-soft); }
+  .q-box {
+    width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--sage);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .quiz-item.active .q-box { background: var(--sage); }
+  .quiz-result {
+    margin-top: 16px; padding: 18px 20px; border-radius: 16px;
+    background: var(--paper); border: 1px solid var(--sage); font-size: 14px;
+  }
+  .quiz-result strong { color: var(--sage-deep); display: block; margin-bottom: 4px; font-size: 16px; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 10px; }
+  .faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 18px 20px; background: none; border: 0; text-align: left;
+    font-weight: 600; font-size: 15px; cursor: pointer; min-height: 54px;
+  }
+  .faq-a { padding: 0 20px 18px; color: var(--muted); font-size: 14px; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-sign { font-size: 20px; color: var(--sage); line-height: 1; }
+
+  /* Form */
+  .form-grid { display: grid; gap: 14px; }
+  @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+  .input {
+    width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--linen); font-size: 15px;
+  }
+  textarea.input { min-height: 96px; resize: vertical; }
+  .toast {
+    margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+    background: var(--sage-soft); color: var(--sage-deep); font-size: 14px; font-weight: 600;
+    display: none;
+  }
+  .toast.show { display: block; }
+
+  .saved-list { margin-top: 18px; display: grid; gap: 10px; }
+  .saved-card {
+    padding: 14px 16px; border-radius: 14px; background: var(--linen);
+    border: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  .saved-card button {
+    min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--paper); font-size: 12px; cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    padding: 36px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+  }
+  .biz-grid { display: grid; gap: 6px; margin-top: 12px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  .footer-links a {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; color: var(--sage-deep); font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-ko">하루</span>
+      <span class="brand-sub">매트리스 케어 & 수면 관리</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">케어 프로그램</a>
+      <a href="#process">진행 단계</a>
+      <a href="#check">수면 위생 체크</a>
+      <a href="#estimate">맞춤 상담</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#contact">상담 신청</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>하루의 끝,<br>침대가 가장 깨끗해야<br>내일이 달라집니다.</h1>
+        <p class="lead">
+          하루(HARU)는 김천을 중심으로 <strong>전문 매트리스 청소</strong>와 <strong>맞춤 수면 환경 관리</strong>를 함께 제안하는 홈케어 브랜드입니다. 눈에 보이지 않는 먼지·진드기·습기까지 꼼꼼하게 케어합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">방문 케어 상담 신청</a>
+          <a class="btn btn-ghost" href="tel:01080037342">전화 문의 010-8003-7342</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <svg class="hero-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="28" y="64" width="304" height="58" rx="18" fill="rgba(255,255,255,0.12)" stroke="rgba(232,213,188,0.45)" stroke-width="1.5"/>
+          <rect x="44" y="48" width="120" height="28" rx="12" fill="rgba(232,213,188,0.32)"/>
+          <rect x="196" y="48" width="120" height="28" rx="12" fill="rgba(232,213,188,0.22)"/>
+          <path d="M52 94 H308" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="96" cy="24" r="4" fill="#E8D5BC"/>
+          <circle cx="152" cy="18" r="2.5" fill="rgba(232,213,188,0.65)"/>
+          <circle cx="248" cy="22" r="3" fill="rgba(232,213,188,0.8)"/>
+          <path d="M292 14 C284 22 284 34 294 40 C286 42 276 36 276 26 C276 18 283 12 292 14 Z" fill="#E8D5BC" opacity="0.9"/>
+        </svg>
+        <ul class="hero-points">
+          <li><span>케어 영역</span><strong>매트리스 심층 청소 + 프레임·침구</strong></li>
+          <li><span>관리 대상</span><strong>가정·아이방·반려동물 가정·신혼집</strong></li>
+          <li><span>활동 지역</span><strong>김천 전 지역 및 인근 상담 가능</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>하루의 두 가지 핵심 케어</h2>
+        <p>단순 청소를 넘어 매일 머무는 침실의 공기와 습기, 수면 습관까지 함께 살핍니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>전문 매트리스 심층 케어</h3>
+          <p>피부 각질·땀·집먼지진드기가 쌓이는 매트리스 내부와 겉면을 단계별로 꼼꼼히 관리합니다.</p>
+          <ul class="check-list">
+            <li><span class="dot"></span><span>매트리스 전·측면 오염도 및 습기 상태 사전 점검</span></li>
+            <li><span class="dot"></span><span>미세먼지·각질·진드기 사체 제거 건식 케어</span></li>
+            <li><span class="dot"></span><span>UV 살균·탈취 마무리 및 침대 프레임 먼지 케어</span></li>
+            <li><span class="dot"></span><span>반려동물 털·배변 냄새 등 생활 오염 상담</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>맞춤 수면 환경 관리</h3>
+          <p>아침 피로, 비염, 눅눅한 침구 등 실제 수면을 방해하는 원인을 점검하고 유지 루틴을 제안합니다.</p>
+          <ul class="check-list">
+            <li><span class="dot"></span><span>계절별 침실 적정 습도(40~60%)·환기 가이드</span></li>
+            <li><span class="dot"></span><span>매트리스 회전·뒤집기 및 방수커버 관리 주기 안내</span></li>
+            <li><span class="dot"></span><span>아이·반려묘 가정에 맞는 침구 교체 루틴 컨설팅</span></li>
+            <li><span class="dot"></span><span>정기 점검 스케줄 안내로 쾌적한 컨디션 유지</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>꼼꼼한 5단계 방문 케어</h2>
+        <p>예약부터 마무리 점검까지 투명하게 안내드리고 진행합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><span class="step-title">상태 진단</span><span class="step-desc">오염·습기·사용 기간과 수면 불편 사항을 함께 확인합니다.</span></div>
+        <div class="step"><span class="step-num">02</span><span class="step-title">프레임 케어</span><span class="step-desc">매트리스 주변과 침대 프레임·틈새 먼지를 먼저 정리합니다.</span></div>
+        <div class="step"><span class="step-num">03</span><span class="step-title">심층 흡입</span><span class="step-desc">표면과 틈새 속 각질·먼지·진드기 잔여물을 집중 제거합니다.</span></div>
+        <div class="step"><span class="step-num">04</span><span class="step-title">살균·탈취</span><span class="step-desc">UV 살균과 탈취 케어로 찝찝한 냄새와 세균 번식을 줄입니다.</span></div>
+        <div class="step"><span class="step-num">05</span><span class="step-title">수면 루틴</span><span class="step-desc">가정 환경에 맞는 환기·세탁·다음 관리 주기를 안내합니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Self Diagnosis -->
+  <section id="check" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>우리 집 매트리스, 점검이 필요할까요?</h2>
+        <p>해당되는 항목을 눌러 보세요. 현재 상태를 바로 진단해 드립니다.</p>
+      </div>
+      <div class="quiz-items" id="quizItems"></div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  </section>
+
+  <!-- Custom Consultation Estimator -->
+  <section id="estimate">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>내 침대에 맞는 케어 선택하기</h2>
+        <p>침대 사이즈와 원하는 케어를 선택하시면 예상 소요시간과 상담 요약이 자동으로 정리됩니다.</p>
+      </div>
+      <div class="est-grid">
+        <div class="card">
+          <span class="field-label">매트리스 사이즈</span>
+          <div class="seg-group cols-4" id="sizeGroup">
+            <button type="button" class="seg-btn" data-size="슈퍼싱글(SS)" data-min="45">슈퍼싱글</button>
+            <button type="button" class="seg-btn active" data-size="퀸(Q)" data-min="60">퀸 (Q)</button>
+            <button type="button" class="seg-btn" data-size="킹(K)" data-min="70">킹 (K)</button>
+            <button type="button" class="seg-btn" data-size="라지킹(LK)" data-min="80">라지킹</button>
+          </div>
+
+          <span class="field-label">케어 유형</span>
+          <div class="seg-group" id="typeGroup">
+            <button type="button" class="seg-btn active" data-type="건식 심층 케어" data-min="0">건식 심층 케어</button>
+            <button type="button" class="seg-btn" data-type="심층 + 수면 환경 컨설팅" data-min="15">심층 + 수면 관리</button>
+          </div>
+
+          <span class="field-label">추가 상담 항목</span>
+          <div class="addon-list" id="addonGroup">
+            <div class="addon-item" data-addon="침대 프레임 케어" data-min="15"><span>침대 프레임 먼지 케어</span><strong>+15분</strong></div>
+            <div class="addon-item" data-addon="반려동물 털·냄새 케어" data-min="15"><span>반려동물 털·냄새 집중 케어</span><strong>+15분</strong></div>
+            <div class="addon-item" data-addon="얼룩·습식 케어 상담" data-min="20"><span>땀·음료 얼룩 습식 케어 상담</span><strong>+20분</strong></div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>선택한 케어 요약</h3>
+          <div class="sum-row"><span>사이즈</span><strong id="sumSize">퀸 (Q)</strong></div>
+          <div class="sum-row"><span>유형</span><strong id="sumType">건식 심층 케어</strong></div>
+          <div class="sum-row"><span>추가 항목</span><strong id="sumAddons">없음</strong></div>
+          <div class="sum-row"><span>예상 소요시간</span><strong class="sum-total" id="sumTime">약 60분</strong></div>
+          <p class="sum-note">※ 정확한 케어 비용은 매트리스 소재·오염 상태·방문 지역을 확인한 뒤 투명하게 안내드립니다.</p>
+          <a class="btn btn-primary" style="width:100%; background:#E8D5BC; color:#172B25;" href="#contact">이 구성으로 상담 신청하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form -->
+  <section id="contact" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>무료 상태 상담 & 방문 예약 문의</h2>
+        <p>아래에 간단히 남겨 주시면 확인 후 편하신 시간에 연락드립니다.</p>
+      </div>
+      <div class="card">
+        <form id="inquiryForm">
+          <div class="form-grid two">
+            <div>
+              <label class="field-label" for="custName">성함</label>
+              <input class="input" id="custName" type="text" placeholder="예: 김민지" required>
+            </div>
+            <div>
+              <label class="field-label" for="custPhone">연락처</label>
+              <input class="input" id="custPhone" type="tel" placeholder="예: 010-1234-5678" required>
+            </div>
+          </div>
+          <div class="form-grid two" style="margin-top:14px;">
+            <div>
+              <label class="field-label" for="custArea">지역 / 아파트·동</label>
+              <input class="input" id="custArea" type="text" placeholder="예: 김천시 율곡동">
+            </div>
+            <div>
+              <label class="field-label" for="custDate">희망 날짜·시간</label>
+              <input class="input" id="custDate" type="text" placeholder="예: 평일 오후 2시 이후">
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <label class="field-label" for="custMemo">불편하신 점 / 문의 내용</label>
+            <textarea class="input" id="custMemo" placeholder="예: 아이 비염 때문에 점검받고 싶어요 / 반려묘 털과 냄새가 신경 쓰여요"></textarea>
+          </div>
+          <div class="hero-actions" style="margin-top:18px;">
+            <button type="submit" class="btn btn-primary">상담 신청 저장하기</button>
+            <a class="btn btn-ghost" href="tel:01080037342">바로 전화 연결</a>
+          </div>
+          <div class="toast" id="formToast">상담 신청이 저장되었습니다! 아래 내역에서 확인하거나 전화로 빠르게 연결하실 수 있어요.</div>
+        </form>
+
+        <div class="saved-list" id="savedList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong class="serif" style="font-size:18px; color:#172B25;">하루 (HARU) · 매트리스 케어 & 수면 관리</strong>
+    <div class="biz-grid">
+      <span>상호: 하루 | 대표: 마현희 | 사업자등록번호: 315-30-02061</span>
+      <span>주소: 경상북도 김천시 영남대로 2040-9 306</span>
+      <span>문의: 010-8003-7342 | hunhee0521@gmail.com</span>
+    </div>
+    <div class="footer-links">
+      <a href="tel:01080037342">전화 상담</a>
+      <a href="https://gimcheon-mattress.tistory.com" target="_blank" rel="noopener">티스토리 케어 가이드</a>
+      <a href="https://gimcheon-mattress.blogspot.com/" target="_blank" rel="noopener">구글 블로그 케어 노트</a>
+      <a href="mailto:hunhee0521@gmail.com">이메일 문의</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var quizData = [
+    "아침에 일어나면 코가 막히거나 눈·피부가 가렵다",
+    "최근 6개월 이상 매트리스 전문 케어를 받지 않았다",
+    "매트리스 위에 땀·음료 얼룩이나 눅눅한 냄새가 있다",
+    "아기·어린이 또는 반려동물과 침대를 함께 사용한다",
+    "자고 일어나도 개운하지 않고 몸이 무거운 편이다"
+  ];
+  var quizState = {};
+  try {
+    quizData.forEach(function (_, i) {
+      if (localStorage.getItem("haru_q_" + i) === "1") quizState[i] = true;
+    });
+  } catch (e) {}
+
+  var quizWrap = document.getElementById("quizItems");
+  var quizRes = document.getElementById("quizResult");
+
+  function renderQuiz() {
+    quizWrap.innerHTML = "";
+    var count = 0;
+    quizData.forEach(function (label, i) {
+      var active = !!quizState[i];
+      if (active) count++;
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "quiz-item" + (active ? " active" : "");
+      el.innerHTML = '<span class="q-box">' + (active ? "✓" : "") + '</span><span>' + label + '</span>';
+      el.addEventListener("click", function () {
+        quizState[i] = !quizState[i];
+        try { localStorage.setItem("haru_q_" + i, quizState[i] ? "1" : "0"); } catch (e) {}
+        renderQuiz();
+      });
+      quizWrap.appendChild(el);
+    });
+
+    if (count === 0) {
+      quizRes.innerHTML = "<strong>위 항목 중 해당되는 것을 눌러 보세요!</strong>현재 매트리스와 수면 환경 점검 시점을 바로 알려드립니다.";
+    } else if (count <= 2) {
+      quizRes.innerHTML = "<strong>주의 단계 (" + count + "/5개 해당)</strong>평소 환기와 커버 세탁과 함께 반기 1회 정도의 정기 매트리스 점검을 권장드립니다.";
+    } else {
+      quizRes.innerHTML = "<strong>집중 케어 권장 (" + count + "/5개 해당)</strong>오염과 진드기·습기가 누적되었을 가능성이 높습니다. 전문 매트리스 심층 케어와 수면 환경 상담을 받아보시는 것이 좋습니다.";
+    }
+  }
+  renderQuiz();
+
+  // Estimator
+  var selSize = "퀸(Q)", sizeMin = 60, selType = "건식 심층 케어", typeMin = 0, addons = {};
+  function updateSummary() {
+    var addNames = [], addMin = 0;
+    Object.keys(addons).forEach(function (k) {
+      if (addons[k]) { addNames.push(k); addMin += addons[k]; }
+    });
+    document.getElementById("sumSize").textContent = selSize;
+    document.getElementById("sumType").textContent = selType;
+    document.getElementById("sumAddons").textContent = addNames.length ? addNames.join(", ") : "없음";
+    document.getElementById("sumTime").textContent = "약 " + (sizeMin + typeMin + addMin) + "분";
+  }
+
+  document.querySelectorAll("#sizeGroup .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#sizeGroup .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      selSize = btn.getAttribute("data-size");
+      sizeMin = parseInt(btn.getAttribute("data-min"), 10) || 60;
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll("#typeGroup .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#typeGroup .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      selType = btn.getAttribute("data-type");
+      typeMin = parseInt(btn.getAttribute("data-min"), 10) || 0;
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll("#addonGroup .addon-item").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var name = item.getAttribute("data-addon");
+      var mins = parseInt(item.getAttribute("data-min"), 10) || 0;
+      var next = !item.classList.contains("active");
+      item.classList.toggle("active", next);
+      addons[name] = next ? mins : 0;
+      updateSummary();
+    });
+  });
+  updateSummary();
+
+  // FAQ
+  var faqs = [
+    ["매트리스 청소 후 바로 누워도 되나요?", "건식 심층 케어는 건조 시간이 거의 없어 완료 후 바로 사용하실 수 있습니다. 습식 케어가 필요한 경우에는 환경에 맞춰 건조 시간을 미리 안내드립니다."],
+    ["소요 시간은 보통 얼마나 걸리나요?", "침대 사이즈와 오염 상태, 프레임 케어 추가 여부에 따라 보통 45분~90분 내외로 진행됩니다."],
+    ["반려동물이나 아기가 있는 집도 괜찮나요?", "네, 아이와 반려동물이 생활하는 가정의 특성을 고려해 자극이 적은 관리 방식과 생활 환기 루틴을 안내해 드립니다."],
+    ["정기적으로 몇 개월에 한 번 받는 게 좋나요?", "일반 가정은 4~6개월, 비염·어린아이·반려동물이 있는 가정은 3~4개월 주기를 권장드립니다."]
+  ];
+  var faqList = document.getElementById("faqList");
+  faqs.forEach(function (pair, idx) {
+    var box = document.createElement("div");
+    box.className = "faq-item" + (idx === 0 ? " open" : "");
+    box.innerHTML = '<button type="button" class="faq-q"><span>' + pair[0] + '</span><span class="faq-sign">' + (idx === 0 ? "−" : "+") + '</span></button><div class="faq-a">' + pair[1] + '</div>';
+    box.querySelector(".faq-q").addEventListener("click", function () {
+      var open = box.classList.toggle("open");
+      box.querySelector(".faq-sign").textContent = open ? "−" : "+";
+    });
+    faqList.appendChild(box);
+  });
+
+  // Inquiry storage (key per entry)
+  var listEl = document.getElementById("savedList");
+  function renderSaved() {
+    listEl.innerHTML = "";
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("haru_inq_") === 0) keys.push(k);
+      }
+    } catch (e) {}
+    keys.sort().reverse();
+    keys.forEach(function (k) {
+      try {
+        var d = JSON.parse(localStorage.getItem(k));
+        if (!d) return;
+        var row = document.createElement("div");
+        row.className = "saved-card";
+        row.innerHTML = '<div><strong>' + d.name + '</strong> (' + d.phone + ') · ' + d.size + '<br><span style="color:#5F6B64;">' + (d.area || "지역 미기재") + ' · ' + (d.date || "일정 협의") + (d.memo ? ' · ' + d.memo : '') + '</span></div><button type="button">삭제</button>';
+        row.querySelector("button").addEventListener("click", function () {
+          try { localStorage.removeItem(k); } catch (e) {}
+          renderSaved();
+        });
+        listEl.appendChild(row);
+      } catch (e) {}
+    });
+  }
+  renderSaved();
+
+  document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var payload = {
+      name: document.getElementById("custName").value.trim(),
+      phone: document.getElementById("custPhone").value.trim(),
+      area: document.getElementById("custArea").value.trim(),
+      date: document.getElementById("custDate").value.trim(),
+      memo: document.getElementById("custMemo").value.trim(),
+      size: selSize,
+      type: selType,
+      at: new Date().toISOString()
+    };
+    if (!payload.name || !payload.phone) return;
+    try {
+      localStorage.setItem("haru_inq_" + Date.now(), JSON.stringify(payload));
+    } catch (err) {}
+    document.getElementById("inquiryForm").reset();
+    document.getElementById("formToast").classList.add("show");
+    renderSaved();
+  });
+})();
+</script>
+</body>
+</html>
